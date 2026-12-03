@@ -1,10 +1,19 @@
 {
   "name": "blanktick",
-  "version": "0.1.1",
-  "description": "Read-only security posture of this Windows PC over MCP: scan, raw facts, coverage, scan history. Every tool is a question; nothing on the machine is changed.",
-  "author": { "name": "Blanktick" },
+  "version": "0.2.0",
+  "description": "Security posture of this Windows PC over MCP (scan, raw facts, coverage, history) plus fixes from Blanktick's reviewed catalog, which an assistant may apply only if you allow it in Blanktick's Settings.",
+  "author": {
+    "name": "Blanktick"
+  },
   "homepage": "https://blanktick.org",
   "repository": "https://github.com/opemaid/blanktick-claude-plugin",
   "license": "AGPL-3.0-only",
-  "keywords": ["security", "posture", "windows", "mcp", "offline"]
+  "keywords": [
+    "security",
+    "posture",
+    "windows",
+    "mcp",
+    "offline",
+    "remediation"
+  ]
 }

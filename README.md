@@ -3,7 +3,8 @@
 Ask Claude how secure this Windows PC is, and get answers read off the machine
 instead of guesses. This plugin connects Claude Code to
 [Blanktick](https://blanktick.org), a free, offline, open-source security-posture
-scanner, through Blanktick's own read-only MCP server.
+scanner and fixer, through Blanktick's own MCP server. Needs Blanktick 0.2.0 or later
+for the fix tools.
 
 **Windows only.** Install Blanktick first from [blanktick.org](https://blanktick.org)
 or build it from [github.com/opemaid/blanktick](https://github.com/opemaid/blanktick).
@@ -11,9 +12,11 @@ This plugin does not include or download Blanktick.
 
 ## What you get
 
-- **The `blanktick` MCP server**: eight read-only tools.
+- **The `blanktick` MCP server**: thirteen tools. Eleven are questions; two apply and
+  undo Blanktick's fixes, and only if you allow it (see below).
 - **The `security-checkup` skill**: tells Claude to report what could not be checked
-  separately from what passed, and to give the score only alongside coverage.
+  separately from what passed, to give the score only alongside coverage, and to
+  preview every fix with you before applying it.
 - **`/blanktick:checkup`**: runs a full check-up and explains it.
 
 | Tool | What it answers |
@@ -26,6 +29,11 @@ This plugin does not include or download Blanktick.
 | `blanktick_search` | Findings across stored scans, by severity, rule, category or date |
 | `blanktick_changes` | What is new and what is gone since the previous scan |
 | `blanktick_netlog` | Review a Wireshark capture you exported as CSV |
+| `blanktick_fixes` | The fixes available for the current findings |
+| `blanktick_fix_preview` | Exactly what one fix would change, with its script. Runs nothing |
+| `blanktick_fix_apply` | **Changes the PC.** Applies one fix, only if you allowed AI fixes |
+| `blanktick_fix_undo` | **Changes the PC.** Reverts a fix from the log, same rule |
+| `blanktick_fix_log` | Every fix applied on this PC, with undo status |
 
 ## What it runs, reads and sends
 
@@ -41,12 +49,15 @@ Everything here happens on your computer. Nothing is sent anywhere.
   against Windows settings: firewall, Defender, BitLocker, updates, accounts,
   startup items, AI-assistant configs and similar. `blanktick_probe_script` shows
   the exact script.
-- **What it writes.** Nothing unless you set `keepHistory=true` in
-  `%APPDATA%\Blanktick\settings.conf`. With that setting on, each scan adds one
-  summary line (rule ids, severities and score, no machine specifics) to
-  `%APPDATA%\Blanktick\history.jsonl`.
-- **What it never does.** No tool fixes a finding, changes a setting, deletes a file
-  or quarantines anything. Claude recommends; you decide and act.
+- **What it writes.** Scan history only if you turn it on in Blanktick's Settings
+  (one summary line per scan in `%APPDATA%\Blanktick\history.jsonl`). Each fix that
+  is applied is logged with the setting it replaced in `%APPDATA%\Blanktick\fixes.jsonl`,
+  so it can be undone.
+- **What it may change, and who decides.** Only `blanktick_fix_apply` and
+  `blanktick_fix_undo` change anything, only from Blanktick's reviewed fix catalog,
+  and they refuse unless you turn on "Let AI assistants apply fixes" in Blanktick >
+  Settings (off by default; Claude cannot turn it on). Fixes that need administrator
+  rights still show the Windows UAC prompt for you to accept.
 
 ## Setup
 
