@@ -1,9 +1,10 @@
 # Blanktick for Claude
 
-Ask Claude how secure this Windows PC is, and get answers read off the machine
-instead of guesses. This plugin connects Claude Code to
-[Blanktick](https://blanktick.org), a free, offline, open-source security-posture
-scanner and fixer, through Blanktick's own MCP server. Needs Blanktick 0.2.0 or later
+**Blanktick protects your AI.** Ask Claude how well the AI on this Windows PC is
+protected (hijackable agents, open model servers, AI keys in plain text, changed MCP
+tools) and the PC it runs on, and get answers read off the machine instead of guesses.
+This plugin connects Claude Code to [Blanktick](https://blanktick.org), free, offline
+and open source, through Blanktick's own MCP server. Needs Blanktick 0.2.0 or later
 for the fix tools.
 
 **Windows only.** Install Blanktick first from [blanktick.org](https://blanktick.org)
